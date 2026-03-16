@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>עובדה מול פחד</title>
+  <style>
+    :root {
+      --teal: #0F766E;
+      --pink: #9D174D;
+      --blue: #1E3A8A;
+      --yellow: #A16207;
+      --cream: #FFFDF7;
+      --dark: #0F172A;
+      --white: #ffffff;
+      --slate50: #f8fafc;
+      --slate100: #f1f5f9;
+      --slate200: #e2e8f0;
+      --slate400: #94a3b8;
+      --slate500: #64748b;
+      --slate600: #475569;
+      --slate700: #334155;
+      --slate800: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, var(--teal) 0%, var(--blue) 48%, var(--pink) 100%);
+    }
+
+    body {
+      color: var(--white);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass {
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+      padding: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    .header-text {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .brain-box {
+      border-radius: 24px;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 12px;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+      flex-shrink: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .score-box, .progress-box {
+      border-radius: 24px;
+      background: rgba(255,255,255,0.15);
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .score-icon {
+      border-radius: 18px;
+      background: rgba(255,255,255,0.20);
+      padding: 12px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .small-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .big-number {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .progress-bar-bg {
+      margin-top: 12px;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--yellow);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .main-panel {
+      background: var(--cream);
+      color: var(--dark);
+      border-radius: 28px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.18);
+      padding: 16px;
+    }
+
+    .scenario-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-top h2 {
+      margin: 4px 0 0;
+      font-size: 1.3rem;
+      color: var(--blue);
+    }
+
+    .scenario-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    .hint-pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      background: var(--teal);
+      white-space: nowrap;
+    }
+
+    .message-card {
+      border-radius: 24px;
+      border: 1px solid var(--slate200);
+      background: white;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .message-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate500);
+    }
+
+    .message-text {
+      margin-top: 8px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.8;
+      color: var(--slate800);
+    }
+
+    .source-box {
+      margin-top: 14px;
+      border-radius: 18px;
+      background: var(--slate50);
+      padding: 12px;
+      font-size: 14px;
+      color: var(--slate600);
+    }
+
+    .checks-wrap {
+      margin-top: 16px;
+      border-radius: 24px;
+      background: var(--slate50);
+      padding: 16px;
+    }
+
+    .checks-title {
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate700);
+    }
+
+    .checks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border-radius: 18px;
+      background: white;
+      padding: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      font-size: 14px;
+      color: var(--slate700);
+      line-height: 1.6;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      font-size: 16px;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+
+    .answers-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    .answer-btn {
+      border-radius: 24px;
+      padding: 16px;
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+    }
+
+    .feedback {
+      margin-top: 16px;
+      border-radius: 24px;
+      padding: 16px;
+      color: white;
+      box-shadow: 0 16px 28px rgba(0,0,0,0.16);
+    }
+
+    .feedback-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .feedback-text {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.96);
+    }
+
+    .conclusion-box {
+      margin-top: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.15);
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .next-btn {
+      margin-top: 16px;
+      width: 100%;
+      border-radius: 18px;
+      background: white;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    }
+
+    .summary-box {
+      border-radius: 28px;
+      padding: 20px;
+      color: white;
+      box-shadow: 0 16px 28px rgba(0,0,0,0.16);
+      background: linear-gradient(135deg, var(--teal), var(--blue));
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .summary-icon {
+      border-radius: 18px;
+      background: rgba(255,255,255,0.15);
+      padding: 12px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .rules-card {
+      margin-top: 16px;
+      border-radius: 24px;
+      background: white;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .rules-card h3 {
+      margin: 0;
+      color: var(--blue);
+      font-size: 20px;
+    }
+
+    .rules-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-radius: 18px;
+      background: var(--slate50);
+      padding: 12px;
+    }
+
+    .rule-icon {
+      border-radius: 16px;
+      padding: 10px;
+      color: white;
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .rule-title {
+      font-weight: 700;
+      color: var(--slate800);
+    }
+
+    .rule-text {
+      margin-top: 4px;
+      color: var(--slate600);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .quote-box {
+      margin-top: 16px;
+      border-radius: 24px;
+      border: 2px dashed var(--yellow);
+      padding: 16px;
+      background: #fffaf0;
+    }
+
+    .quote-label {
+      font-weight: 700;
+      color: var(--pink);
+    }
+
+    .quote-text {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.7;
+      color: var(--slate800);
+    }
+
+    .restart-btn {
+      margin-top: 16px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 16px;
+      background: var(--pink);
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+    }
+
+    .footer {
+      border-radius: 28px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.92);
+    }
+
+    @media (max-width: 420px) {
+      .app { padding: 12px; }
+      h1 { font-size: 1.75rem; }
+      .stats-grid, .answers-grid { grid-template-columns: 1fr; }
+      .scenario-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .message-text {
+        font-size: 20px;
+      }
+      .quote-text {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="pill">⚠️ לנוער | זמן חירום</div>
+          <h1>עובדה מול פחד</h1>
+          <div class="header-text">
+            משחק אינטראקטיבי קצר שעוזר לזהות מידע אמיתי מול פייק, שמועות והודעות מלחיצות בזמן חירום.
+          </div>
+        </div>
+        <div class="brain-box">🧠</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="score-box">
+          <div class="score-row">
+            <div class="score-icon">🏆</div>
+            <div>
+              <div class="small-label">הניקוד שלכם</div>
+              <div class="big-number"><span id="scoreValue">0</span> / <span id="scoreTotal">20</span></div>
+              <div class="small-label" id="scoreLabel">עוד תרגול קטן</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="small-label">התקדמות</div>
+          <div class="big-number"><span id="progressCurrent">1</span> / <span id="progressTotal">20</span></div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-panel" id="mainPanel"></main>
+
+    <footer class="footer">
+      מטרת האפליקציה היא לעזור לעצור, לחשוב, ולזהות מתי הפחד ברשת מתלבש על שמועה. בזמן חירום בוחרים במידע בדוק ולא בלחץ מתפשט.
+    </footer>
+  </div>
+
+  <script>
+    const scenarios = [
+      {
+        id: 1,
+        title: "הודעה בוואטסאפ הכיתתי",
+        icon: "📱",
+        message: '"אמרו שיש מחר פינוי של כל השכונה. תעבירו מהר לכולם!!!"',
+        source: "חבר מהכיתה שמע מחבר",
+        checks: [
+          { label: "יש מקור רשמי מצורף", good: false },
+          { label: "הניסוח מלחיץ ודוחף להעביר מיד", good: false },
+          { label: "אפשר לבדוק מול פיקוד העורף / הודעת בית הספר", good: true }
+        ],
+        verdict: "fake",
+        explanation: "כשאין מקור רשמי ויש לחץ להעביר מיד — מדובר בדרך כלל בשמועה שמתפשטת מהר."
+      },
+      {
+        id: 2,
+        title: "פוסט באינסטגרם",
+        icon: "📸",
+        message: '"תהיו מוכנים בשעה 21:00. יש הנחיה חדשה להישאר ליד חלון פתוח"',
+        source: "חשבון לא מוכר עם שם דומה לגוף רשמי",
+        checks: [
+          { label: "החשבון לא מאומת", good: false },
+          { label: "אין קישור למקור רשמי", good: false },
+          { label: "אפשר לבדוק באתר רשמי", good: true }
+        ],
+        verdict: "fake",
+        explanation: "חשבונות שמתחזים לגופים רשמיים נפוצים מאוד בזמן חירום."
+      },
+      {
+        id: 3,
+        title: "עדכון רשמי",
+        icon: "🛡️",
+        message: 'הודעה רשמית: "הלימודים מחר יתקיימו מרחוק"',
+        source: "ערוץ רשמי מזוהה",
+        checks: [
+          { label: "יש גוף רשמי ברור", good: true },
+          { label: "הניסוח ענייני", good: true },
+          { label: "יש תאריך ושעה", good: true }
+        ],
+        verdict: "real",
+        explanation: "מקור רשמי, ניסוח ברור ופרטים — אלו סימנים למידע אמין."
+      },
+      {
+        id: 4,
+        title: "סטורי של חבר",
+        icon: "👀",
+        message: '"יש שמועות שמשהו ענק יקרה הלילה"',
+        source: "סטורי אישי",
+        checks: [
+          { label: "אין מקור", good: false },
+          { label: "זו שמועה כללית", good: false },
+          { label: "מעורר פחד", good: true }
+        ],
+        verdict: "fake",
+        explanation: "שמועות כלליות ללא מקור הן אחד המקורות המרכזיים לפייק בזמן חירום."
+      },
+      {
+        id: 5,
+        title: "צילום מסך מטלגרם",
+        icon: "📷",
+        message: "צילום מסך של הודעה בלי קישור למקור",
+        source: "צילום שעבר בין חברים",
+        checks: [
+          { label: "זה רק צילום מסך", good: false },
+          { label: "אי אפשר לבדוק מקור", good: false },
+          { label: "צריך למצוא את ההודעה המקורית", good: true }
+        ],
+        verdict: "fake",
+        explanation: "צילום מסך יכול להיות ערוך או ישן — תמיד מחפשים את המקור עצמו."
+      },
+      {
+        id: 6,
+        title: "סרטון דרמטי בטיקטוק",
+        icon: "🎥",
+        message: "סרטון שמראה פיצוץ גדול בלי מידע נוסף",
+        source: "חשבון טיקטוק",
+        checks: [
+          { label: "אין מקום או זמן", good: false },
+          { label: "יכול להיות סרטון ישן", good: false },
+          { label: "צריך בדיקה במקורות נוספים", good: true }
+        ],
+        verdict: "fake",
+        explanation: "סרטונים ישנים מופצים לעיתים כאילו צולמו עכשיו."
+      },
+      {
+        id: 7,
+        title: "ציוץ חדשות",
+        icon: "🐦",
+        message: "עדכון קצר עם קישור לכתבה מלאה",
+        source: "חשבון חדשות מוכר",
+        checks: [
+          { label: "יש מקור מוכר", good: true },
+          { label: "יש קישור לכתבה", good: true },
+          { label: "אפשר לאמת", good: true }
+        ],
+        verdict: "real",
+        explanation: "קישור למקור אמיתי מאפשר בדיקה ואימות."
+      },
+      {
+        id: 8,
+        title: "שמועה במסדרון בבית הספר",
+        icon: "🏫",
+        message: '"המורה אמר שהולכים לסגור את העיר"',
+        source: "שמועה בין תלמידים",
+        checks: [
+          { label: "מקור לא ברור", good: false },
+          { label: "אין הודעה רשמית", good: false },
+          { label: "צריך לבדוק באתר העירייה", good: true }
+        ],
+        verdict: "fake",
+        explanation: "שמועות מתפשטות מהר במיוחד בין חברים."
+      },
+      {
+        id: 9,
+        title: "הודעת פיקוד העורף",
+        icon: "📢",
+        message: "עדכון עם הנחיות התגוננות",
+        source: "אפליקציה רשמית",
+        checks: [
+          { label: "מקור ממשלתי", good: true },
+          { label: "הנחיה ברורה", good: true },
+          { label: "זמן פרסום", good: true }
+        ],
+        verdict: "real",
+        explanation: "מקורות ממשלתיים הם מקור מידע מרכזי בזמן חירום."
+      },
+      {
+        id: 10,
+        title: "הודעה עם הרבה סימני קריאה",
+        icon: "‼️",
+        message: '"כולם להישאר בבית עכשיו!!!"',
+        source: "הודעה שעברה בין קבוצות",
+        checks: [
+          { label: "לחץ רגשי", good: false },
+          { label: "אין מקור", good: false },
+          { label: "צריך בדיקה", good: true }
+        ],
+        verdict: "fake",
+        explanation: "סימני קריאה רבים ולחץ להעביר מיד הם סימן אזהרה."
+      },
+      {
+        id: 11,
+        title: "כתבה באתר חדשות",
+        icon: "📰",
+        message: "כתבה עם פרטים וראיונות",
+        source: "אתר חדשות מוכר",
+        checks: [
+          { label: "מקור מוכר", good: true },
+          { label: "יש פרטים", good: true },
+          { label: "אפשר למצוא מקורות נוספים", good: true }
+        ],
+        verdict: "real",
+        explanation: "כתבה עם פרטים ומקורות בדרך כלל אמינה יותר."
+      },
+      {
+        id: 12,
+        title: "סרטון ישן שמופץ מחדש",
+        icon: "📼",
+        message: "סרטון דרמטי בלי תאריך",
+        source: "רשת חברתית",
+        checks: [
+          { label: "אין זמן", good: false },
+          { label: "אין מקום", good: false },
+          { label: "יכול להיות ישן", good: true }
+        ],
+        verdict: "fake",
+        explanation: "לעיתים משתמשים בסרטונים ישנים כדי ליצור פחד."
+      },
+      {
+        id: 13,
+        title: "הודעת עירייה",
+        icon: "🏛️",
+        message: "עדכון לגבי פעילות בתי ספר",
+        source: "דף עירייה רשמי",
+        checks: [
+          { label: "מקור רשמי", good: true },
+          { label: "פרטים ברורים", good: true },
+          { label: "אפשר לאמת", good: true }
+        ],
+        verdict: "real",
+        explanation: "רשויות מקומיות מפרסמות מידע רשמי בזמן חירום."
+      },
+      {
+        id: 14,
+        title: "צילום של מפה",
+        icon: "🗺️",
+        message: "מפה שמראה אזורי סכנה",
+        source: "מקור לא ברור",
+        checks: [
+          { label: "אין הסבר", good: false },
+          { label: "אין מקור", good: false },
+          { label: "צריך בדיקה", good: true }
+        ],
+        verdict: "fake",
+        explanation: "תמונות ומפות ללא מקור יכולות להיות מטעות."
+      },
+      {
+        id: 15,
+        title: "קבוצת טלגרם לא מוכרת",
+        icon: "💬",
+        message: '"מידע פנימי שהממשלה מסתירה"',
+        source: "קבוצה אנונימית",
+        checks: [
+          { label: "מקור אנונימי", good: false },
+          { label: "טענה דרמטית", good: false },
+          { label: "אין הוכחות", good: true }
+        ],
+        verdict: "fake",
+        explanation: "קבוצות אנונימיות מפיצות לעיתים פייק."
+      },
+      {
+        id: 16,
+        title: "שידור חדשות חי",
+        icon: "📺",
+        message: "דיווח חי עם כתבים",
+        source: "ערוץ חדשות",
+        checks: [
+          { label: "מקור מוכר", good: true },
+          { label: "שידור בזמן אמת", good: true },
+          { label: "יש אימות", good: true }
+        ],
+        verdict: "real",
+        explanation: "שידור חי ממקור מוכר נחשב אמין יותר."
+      },
+      {
+        id: 17,
+        title: "הודעה קולית",
+        icon: "🎧",
+        message: "הודעה קולית שמספרת על אירוע חמור",
+        source: "לא ידוע",
+        checks: [
+          { label: "לא יודעים מי הדובר", good: false },
+          { label: "אין מקור", good: false },
+          { label: "צריך בדיקה", good: true }
+        ],
+        verdict: "fake",
+        explanation: "הודעות קוליות אנונימיות הן מקור נפוץ לפייק."
+      },
+      {
+        id: 18,
+        title: "עדכון אפליקציה רשמית",
+        icon: "📲",
+        message: "הודעה עם הנחיות התגוננות",
+        source: "אפליקציה רשמית",
+        checks: [
+          { label: "מקור רשמי", good: true },
+          { label: "ניסוח ברור", good: true },
+          { label: "מידע שימושי", good: true }
+        ],
+        verdict: "real",
+        explanation: "אפליקציות רשמיות הן מקור מידע מרכזי."
+      },
+      {
+        id: 19,
+        title: "פוסט דרמטי",
+        icon: "🔥",
+        message: '"המצב חמור יותר ממה שאומרים"',
+        source: "פוסט אישי",
+        checks: [
+          { label: "אין עובדות", good: false },
+          { label: "מעורר פחד", good: false },
+          { label: "אין מקור", good: true }
+        ],
+        verdict: "fake",
+        explanation: "פוסטים דרמטיים ללא עובדות הם בדרך כלל שמועה."
+      },
+      {
+        id: 20,
+        title: "הודעת בית ספר",
+        icon: "📚",
+        message: "עדכון רשמי לגבי מערכת הלימודים",
+        source: "הודעה מבית הספר",
+        checks: [
+          { label: "מקור מוכר", good: true },
+          { label: "מידע ברור", good: true },
+          { label: "אפשר לאמת", good: true }
+        ],
+        verdict: "real",
+        explanation: "הודעות רשמיות של מוסדות הן מקור מידע אמין."
+      }
+    ];
+
+    const quickRules = [
+      {
+        icon: "🔎",
+        title: "חפשו מקור",
+        text: "מי אמר את זה? האם זה גוף רשמי, בית הספר, פיקוד העורף או מקור חדשות אמין?"
+      },
+      {
+        icon: "⚠️",
+        title: "שימו לב ללחץ",
+        text: 'אם כתוב "להעביר לכולם עכשיו!!!" או שהניסוח מפחיד במיוחד — זה סימן לעצור.'
+      },
+      {
+        icon: "🛡️",
+        title: "בודקים לפני שמשתפים",
+        text: "גם אם זה הגיע מחבר טוב — חברות אינה הוכחת אמת. קודם מאמתים, אחר כך מחליטים."
+      }
+    ];
+
+    let index = 0;
+    let answers = {};
+    let showFeedback = false;
+    let gameCompleted = false;
+
+    const mainPanel = document.getElementById("mainPanel");
+    const scoreValue = document.getElementById("scoreValue");
+    const scoreTotal = document.getElementById("scoreTotal");
+    const scoreLabel = document.getElementById("scoreLabel");
+    const progressCurrent = document.getElementById("progressCurrent");
+    const progressTotal = document.getElementById("progressTotal");
+    const progressBar = document.getElementById("progressBar");
+
+    function getScore() {
+      return scenarios.filter((s) => answers[s.id] === s.verdict).length;
+    }
+
+    function getAnsweredCount() {
+      return Object.keys(answers).length;
+    }
+
+    function getScoreText(score, total) {
+      const ratio = score / total;
+      if (ratio === 1) return "אלופים בזיהוי";
+      if (ratio >= 0.5) return "בכיוון הנכון";
+      return "עוד תרגול קטן";
+    }
+
+    function updateHeader() {
+      const total = scenarios.length;
+      const score = getScore();
+      const answered = getAnsweredCount();
+
+      scoreValue.textContent = score;
+      scoreTotal.textContent = total;
+      scoreLabel.textContent = getScoreText(score, total);
+      progressCurrent.textContent = gameCompleted ? total : Math.min(index + 1, total);
+      progressTotal.textContent = total;
+      progressBar.style.width = ((answered / total) * 100) + "%";
+    }
+
+    function chooseAnswer(choice) {
+      if (showFeedback) return;
+      const current = scenarios[index];
+      answers[current.id] = choice;
+      showFeedback = true;
+      render();
+    }
+
+    function nextStep() {
+      if (index < scenarios.length - 1) {
+        index += 1;
+        showFeedback = false;
+      } else {
+        showFeedback = false;
+        gameCompleted = true;
+      }
+      render();
+    }
+
+    function resetGame() {
+      index = 0;
+      answers = {};
+      showFeedback = false;
+      gameCompleted = false;
+      render();
+    }
+
+    function renderScenario() {
+      const current = scenarios[index];
+      const currentAnswer = answers[current.id];
+      const isCorrect = currentAnswer === current.verdict;
+      const feedbackColor = isCorrect ? "var(--teal)" : "var(--pink)";
+      const nextBtnColor = isCorrect ? "var(--teal)" : "var(--pink)";
+
+      const checksHtml = current.checks.map((item) => `
+        <div class="check-item">
+          <div class="check-icon" style="color:${item.good ? 'var(--teal)' : 'var(--yellow)'}">${item.good ? '✅' : '⚠️'}</div>
+          <div>${item.label}</div>
+        </div>
+      `).join("");
+
+      const feedbackHtml = showFeedback ? `
+        <div class="feedback" style="background:${feedbackColor}">
+          <div class="feedback-title">${isCorrect ? '✅ בדיוק' : '❌ כדאי לעצור ולבדוק שוב'}</div>
+          <div class="feedback-text">${current.explanation}</div>
+          <div class="conclusion-box">
+            <strong>המסקנה:</strong>
+            ${current.verdict === "real"
+              ? "אפשר להסתמך על ההודעה, אבל עדיין עדיף להישאר עם ערנות ולבדוק עדכונים נוספים אם צריך."
+              : "לא משתפים הלאה לפני אימות. פחד מתפשט מהר יותר מעובדות."}
+          </div>
+          <button class="next-btn" style="color:${nextBtnColor}" onclick="nextStep()">
+            ${index < scenarios.length - 1 ? "לתרחיש הבא" : "לסיכום"}
+          </button>
+        </div>
+      ` : "";
+
+      mainPanel.innerHTML = `
+        <div class="scenario-top">
+          <div>
+            <div class="scenario-label">תרחיש ${index + 1}</div>
+            <h2>${current.icon} ${current.title}</h2>
+          </div>
+          <div class="hint-pill">קודם עוצרים, ואז בודקים</div>
+        </div>
+
+        <div class="message-card">
+          <div class="message-title">ההודעה שקיבלתם:</div>
+          <div class="message-text">${current.message}</div>
+          <div class="source-box"><strong>מקור:</strong> ${current.source}</div>
+        </div>
+
+        <div class="checks-wrap">
+          <div class="checks-title">לפני שבוחרים — מה בודקים?</div>
+          <div class="checks-list">${checksHtml}</div>
+        </div>
+
+        <div class="answers-grid">
+          <button class="answer-btn" style="background:var(--teal)" onclick="chooseAnswer('real')" ${showFeedback ? 'disabled' : ''}>✅ מידע אמיתי</button>
+          <button class="answer-btn" style="background:var(--pink)" onclick="chooseAnswer('fake')" ${showFeedback ? 'disabled' : ''}>🚫 פייק / שמועה</button>
+        </div>
+
+        ${feedbackHtml}
+      `;
+    }
+
+    function renderSummary() {
+      const score = getScore();
+      const total = scenarios.length;
+
+      const rulesHtml = quickRules.map((rule, i) => `
+        <div class="rule-item">
+          <div class="rule-icon" style="background:${i === 0 ? 'var(--blue)' : i === 1 ? 'var(--yellow)' : 'var(--teal)'}">${rule.icon}</div>
+          <div>
+            <div class="rule-title">${rule.title}</div>
+            <div class="rule-text">${rule.text}</div>
+          </div>
+        </div>
+      `).join("");
+
+      mainPanel.innerHTML = `
+        <div class="summary-box">
+          <div class="summary-row">
+            <div class="summary-icon">🏆</div>
+            <div>
+              <div class="small-label">סיכום משחק</div>
+              <div class="big-number">קיבלתם ${score} מתוך ${total}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rules-card">
+          <h3>3 כללי זהב לזמן חירום</h3>
+          <div class="rules-list">${rulesHtml}</div>
+        </div>
+
+        <div class="quote-box">
+          <div class="quote-label">משפט לזכור</div>
+          <div class="quote-text">לא כל מה שמלחיץ הוא אמיתי, ולא כל מה שמגיע מהר הוא נכון.</div>
+        </div>
+
+        <button class="restart-btn" onclick="resetGame()">🔄 לשחק שוב</button>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      if (gameCompleted) {
+        renderSummary();
+      } else {
+        renderScenario();
+      }
+    }
+
+    window.chooseAnswer = chooseAnswer;
+    window.nextStep = nextStep;
+    window.resetGame = resetGame;
+
+    render();
+  </script>
+</body>
+</html>
